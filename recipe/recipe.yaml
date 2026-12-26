@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: nequip
-  version: 0.19.2
+  version: "0.19.3"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/nequip-${{ version }}.tar.gz
-  sha256: 4457b3ef1a1bf7565838fb4190dd9cfac53f7784f110c332a664dad9d5ebdfca
+  sha256: 91df524c2912c688175d950802bb801053f637c49bbcf080179be28610f01324
 
 build:
   number: 0
@@ -31,7 +31,7 @@ requirements:
   run:
     - requests
     - hydra-core
-    - lightning >=2.6,!=2.6.2,!=2.6.3
+    - lightning !=2.6.2,!=2.6.3,>=2.6
     - python-lmdb
     - matscipy >=1.3.0
     - pytorch >=2.3.0
@@ -42,7 +42,6 @@ requirements:
     - tqdm
     - e3nn >=0.6.0,<0.7.0
     - pyyaml
-    - importlib-metadata
 tests:
   - python:
       imports:
